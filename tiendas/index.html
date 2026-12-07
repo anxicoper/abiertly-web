@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<meta name="description" content="Los servicios que ofrezco para tiendas en Shopify.">
+<meta name="description" content="Servicios para tiendas en Shopify.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:title" content="Servicios para tiendas · Angélica Corzo">
-<meta property="og:description" content="Los servicios que ofrezco para tiendas en Shopify.">
+<meta property="og:description" content="Servicios para tiendas en Shopify.">
 <meta property="og:url" content="https://abiertly-web.angelicaximena07.workers.dev/tiendas/">
 <meta property="og:image" content="https://abiertly-web.angelicaximena07.workers.dev/tiendas/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -157,6 +157,11 @@ code{font-family:var(--f-texto);font-weight:700;background:var(--fondo);padding:
 .saber{margin-top:28px;display:grid;gap:10px;max-width:780px}
 .saber p{display:flex;gap:12px;align-items:flex-start;font-size:16px}
 .saber svg{flex:none;width:22px;height:22px;margin-top:2px;stroke:var(--acento);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.servicios .chips li{counter-increment:none;background:var(--fondo);color:var(--texto);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:500;display:block}
+.servicios .chips li::before{content:none}
+.saber{display:flex;flex-wrap:wrap;gap:12px 28px;max-width:none}
+.saber p{font-weight:500}
 @media (max-width:860px){.servicios{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.servicios{grid-template-columns:1fr}.servicios li{padding:22px}}
 
@@ -200,7 +205,6 @@ code{font-family:var(--f-texto);font-weight:700;background:var(--fondo);padding:
     </div>
     <p class="eyebrow">Tiendas en Shopify</p>
     <h1>Lo que puedo hacer por tu tienda</h1>
-    <p class="lead">Estos son los servicios que ofrezco para tiendas en Shopify. Los revisamos juntos y escogemos los que te sirvan.</p>
   </div>
 </header>
 
@@ -209,37 +213,36 @@ code{font-family:var(--f-texto);font-weight:700;background:var(--fondo);padding:
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Servicios</p>
-        <h2>Lo que hago para tiendas</h2>
       </div>
       <ol class="servicios">
         <li>
           <h3>Diseño de la tienda</h3>
-          <p>Diseño tu tienda con tus colores, tus fotos y tu estilo. La pienso primero para el celular.</p>
+          <ul class="chips"><li>Tus colores</li><li>Tus fotos</li><li>Pensada para celular</li></ul>
         </li>
         <li>
           <h3>Tus productos, organizados</h3>
-          <p>Subo tus productos con fotos, precios y tallas o variantes, y los ordeno por categorías para que se encuentren fácil.</p>
+          <ul class="chips"><li>Fotos y precios</li><li>Tallas y variantes</li><li>Categorías</li></ul>
         </li>
         <li>
           <h3>Un código para cada influencer</h3>
-          <p>Cada influencer tiene su propio código de descuento. Así ves en Shopify cuántas ventas trajo cada uno, sin llevar la cuenta a mano.</p>
+          <ul class="chips"><li>Ejemplo: ANA10</li><li>Ventas de cada uno en Shopify</li></ul>
         </li>
         <li>
           <h3>Pagos y envíos</h3>
-          <p>Dejo listos los envíos y te ayudo a conectar los pagos: tarjeta, PSE o Nequi con Wompi, y pago contraentrega.</p>
+          <ul class="chips"><li>Tarjeta, PSE y Nequi con Wompi</li><li>Contraentrega</li><li>Envíos</li></ul>
         </li>
         <li>
           <h3>WhatsApp en la tienda</h3>
-          <p>Un botón para que tus clientes te escriban si tienen dudas antes de comprar.</p>
+          <ul class="chips"><li>Dudas antes de comprar</li></ul>
         </li>
         <li>
           <h3>Acompañamiento cada mes <span class="opc">Si lo quieres</span></h3>
-          <p>Si prefieres no tocar la tienda, me encargo yo: cambios de productos, precios y fotos, códigos nuevos y un resumen de ventas por influencer. Me escribes por WhatsApp y te respondo yo.</p>
+          <ul class="chips"><li>Cambios de productos y precios</li><li>Códigos nuevos</li><li>Resumen de ventas</li></ul>
         </li>
       </ol>
       <div class="saber">
-        <p><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Todo queda a tu nombre: la tienda, el dominio y tus datos.</span></p>
-        <p><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>El contenido, la pauta y el trato con tus influencers los manejas tú. Yo me encargo de que la tienda esté lista para la gente que llegue.</span></p>
+        <p><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Todo queda a tu nombre</span></p>
+        <p><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>El contenido y la pauta los manejas tú</span></p>
       </div>
     </div>
   </section>
