@@ -126,7 +126,7 @@ code{font-family:var(--f-texto);font-weight:700;background:var(--fondo);padding:
 .plan{background:var(--superficie);border-radius:var(--r-tarjeta);padding:28px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .plan.destacado{box-shadow:var(--sombra);outline:2px solid var(--cielo)}
 .plan.fuera{background:transparent;border:1.5px dashed #A9CBE6}
-.cuando{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acento)}
+.cuando{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acento)}
 .precio{font-family:var(--f-titulo);font-size:30px;font-weight:800;line-height:1.1}
 .plan ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:10px;font-size:16px}
 .plan li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start}
@@ -158,8 +158,10 @@ code{font-family:var(--f-texto);font-weight:700;background:var(--fondo);padding:
 .saber p{display:flex;gap:12px;align-items:flex-start;font-size:16px}
 .saber svg{flex:none;width:22px;height:22px;margin-top:2px;stroke:var(--acento);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.servicios .chips li{counter-increment:none;background:var(--fondo);color:var(--texto);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:500;display:block}
+.servicios .chips li,.plan .chips li{counter-increment:none;background:var(--fondo);color:var(--texto);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:500;display:block}
 .servicios .chips li::before{content:none}
+.plan ul.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;font-size:15px}
+.plan .chips li{display:block}
 .saber{display:flex;flex-wrap:wrap;gap:12px 28px;max-width:none}
 .saber p{font-weight:500}
 @media (max-width:860px){.servicios{grid-template-columns:1fr 1fr}}
@@ -351,6 +353,38 @@ code{font-family:var(--f-texto);font-weight:700;background:var(--fondo);padding:
     </div>
   </section>
 
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Precios</p>
+      </div>
+      <div class="planes">
+        <article class="plan">
+          <span class="cuando">Pago único</span>
+          <h3>Tienda lista</h3>
+          <p class="precio">$3.500.000 <small>COP</small></p>
+          <ul class="chips"><li>Diseño</li><li>Hasta 30 productos</li><li>Códigos de influencers</li><li>WhatsApp</li><li>Envíos</li></ul>
+        </article>
+        <article class="plan destacado">
+          <span class="cuando">Pago único</span>
+          <h3>Tienda completa</h3>
+          <p class="precio">$5.000.000 <small>COP</small></p>
+          <ul class="chips"><li>Todo lo de Tienda lista</li><li>Wompi conectado</li><li>Contraentrega</li><li>Compras de prueba</li></ul>
+        </article>
+        <article class="plan">
+          <span class="cuando">Cada mes</span>
+          <h3>Acompañamiento</h3>
+          <p class="precio">$450.000 <small>COP / mes</small></p>
+          <ul class="chips"><li>Cambios</li><li>Códigos nuevos</li><li>Resumen de ventas</li><li>Te respondo yo</li></ul>
+        </article>
+      </div>
+      <div class="saber">
+        <p><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>50% para empezar y 50% al entregar</span></p>
+        <p><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Lista en alrededor de un mes</span></p>
+        <p><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>El dominio y el plan de Shopify los pagas aparte</span></p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="cierre">
