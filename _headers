@@ -14,3 +14,6 @@
 
 /portafolio/*
   X-Robots-Tag: noindex, nofollow
+
+/tiendas/*
+  X-Robots-Tag: noindex, nofollow

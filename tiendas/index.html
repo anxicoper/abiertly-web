@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<title>Servicios para tiendas · Abiertly</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Los servicios que ofrezco para tiendas en Shopify.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Servicios para tiendas · Angélica Corzo">
+<meta property="og:description" content="Los servicios que ofrezco para tiendas en Shopify.">
+<meta property="og:url" content="https://abiertly-web.angelicaximena07.workers.dev/tiendas/">
+<meta property="og:image" content="https://abiertly-web.angelicaximena07.workers.dev/tiendas/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Layout: página de servicios (sin precios). Antes: una sola columna de propuesta (máx. 1100px). Hero en cielo, luego bloques que se leen en orden: lo que entendí, cómo verás los números, trabajos, cotización, preguntas, cierre.
+   Diseño de un solo tema (claro), por decisión: es el sistema de Abiertly (DESIGN.md · Cielo moderno). */
+:root{
+  --fondo:#EAF5FD; --cielo:#6BB3E8; --superficie:#FFFFFF; --texto:#13202E;
+  --suave:#4A5B6D; --acento:#1F66B8; --whatsapp:#22A35A; --linea:#D3E6F5;
+  --f-titulo:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-texto:"DM Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --r-tarjeta:28px; --sombra:0 18px 40px rgba(19,32,46,.10);
+  --curva:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:var(--f-texto);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-family:var(--f-titulo);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(38px,6vw,76px);font-weight:800}
+h2{font-size:clamp(30px,4.2vw,50px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+p{margin:0}
+a{color:var(--acento)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acento);outline-offset:3px;border-radius:8px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:60ch}
+.muted{color:var(--suave)}
+section{padding-block:clamp(64px,9vw,110px)}
+.sec-head{display:grid;gap:14px;margin-bottom:40px;max-width:720px}
+.sec-head .eyebrow{color:var(--acento)}
+.falta{display:inline-block;background:#FFF4CC;color:#6B4E00;border:1px dashed #C9A227;border-radius:8px;padding:0 8px;font-size:.88em;font-weight:500;white-space:nowrap}
+
+/* HERO */
+.hero{background:linear-gradient(180deg,#8CC5EE 0%,var(--cielo) 55%,#7DBDEB 100%);border-radius:0 0 48px 48px;position:relative;overflow:hidden}
+.hero .wrap{padding-block:28px 72px;position:relative;z-index:1}
+.nube{position:absolute;background:#fff;opacity:.35;border-radius:999px;filter:blur(2px)}
+.nube.n1{width:340px;height:90px;right:-60px;top:120px}
+.nube.n2{width:220px;height:60px;right:180px;top:200px;opacity:.25}
+.nube.n3{width:260px;height:70px;left:-80px;bottom:40px;opacity:.22}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(48px,8vw,96px)}
+.top img{height:44px;width:auto}
+[hidden]{display:none!important}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.6);padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--whatsapp);display:block}
+.hero h1{max-width:13ch;margin:18px 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:36px;font-size:15px}
+.meta div{display:grid}
+.meta b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+
+/* LO QUE ENTENDÍ */
+.entendi{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.entendi div{background:var(--superficie);border-radius:22px;padding:24px;display:grid;gap:10px;align-content:start}
+.entendi svg{width:28px;height:28px;stroke:var(--acento);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* NÚMEROS */
+.numeros{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:start}
+.tabs{display:inline-flex;background:var(--superficie);border-radius:999px;padding:5px;gap:4px;margin-bottom:24px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--texto);padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px;transition:background .2s var(--curva),color .2s var(--curva)}
+.tabs button[aria-selected="true"]{background:var(--texto);color:#fff}
+.opcion{display:grid;gap:16px}
+.mejor{background:var(--superficie);border-radius:18px;padding:16px 20px;font-size:16px}
+.mejor b{color:var(--acento)}
+.recomiendo{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#DCEEFB;color:var(--acento);padding:4px 10px;border-radius:999px;justify-self:start}
+
+.panel{background:var(--superficie);border-radius:var(--r-tarjeta);box-shadow:var(--sombra);padding:24px;min-width:0}
+.panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.panel-top h3{font-size:19px}
+.etiqueta{font-size:13px;font-weight:700;background:#FFF4CC;color:#6B4E00;padding:4px 10px;border-radius:999px}
+.ruta{font-size:14px;color:var(--suave);margin-bottom:18px}
+.tabla{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);font-weight:700;padding:0 8px 10px}
+td{padding:14px 8px;border-top:1px solid var(--linea)}
+td.n,th.n{text-align:right}
+code{font-family:var(--f-texto);font-weight:700;background:var(--fondo);padding:3px 9px;border-radius:8px;font-size:15px}
+.barra{height:6px;border-radius:999px;background:var(--fondo);margin-top:8px;overflow:hidden}
+.barra span{display:block;height:100%;background:var(--cielo);border-radius:999px;transform-origin:left;animation:crece .9s var(--curva) both}
+@keyframes crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.dosformas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.dosformas div{background:var(--fondo);border-radius:18px;padding:16px;font-size:15px;line-height:1.5}
+.dosformas b{display:block;font-family:var(--f-titulo);font-size:17px;margin-bottom:4px}
+
+/* TRABAJOS */
+.trabajos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.trabajo{background:var(--superficie);border-radius:var(--r-tarjeta);overflow:hidden;display:grid;grid-template-rows:auto 1fr;box-shadow:var(--sombra)}
+.shots img.solo{object-position:left top}
+.trabajos.dos{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pasos{list-style:none;margin:8px 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:p;width:100%}
+.pasos li{counter-increment:p;background:rgba(255,255,255,.07);border-radius:22px;padding:20px 22px;color:#C8D6E3;font-size:16px;display:grid;gap:8px;align-content:start}
+.pasos li::before{content:counter(p);font-family:var(--f-titulo);font-weight:800;font-size:18px;width:36px;height:36px;border-radius:50%;background:var(--cielo);color:var(--texto);display:grid;place-items:center}
+.pasos b{color:#fff}
+.sub-head{display:grid;gap:6px;margin:48px 0 20px;max-width:640px}
+.sub-head p{font-size:16px}
+.shots{background:#DCEEFB;display:flex;gap:12px;padding:18px 18px 0;align-items:flex-end;overflow:hidden}
+.shots img{display:block;border-radius:14px 14px 0 0;object-fit:cover;object-position:top;min-width:0}
+.shots .d{flex:2.4;aspect-ratio:16/10.5;width:100%}
+.shots .m{flex:1;aspect-ratio:9/16.5;width:100%}
+.trabajo .info{padding:22px 24px 26px;display:grid;gap:8px;align-content:start}
+.tipo{font-size:14px;font-weight:700;color:var(--acento)}
+.trabajo .info p{font-size:16px;color:var(--suave)}
+.trabajo .info a{font-weight:700;font-size:15px;justify-self:start}
+.veinte{margin-top:20px;background:var(--texto);color:#fff;border-radius:var(--r-tarjeta);padding:28px 32px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.veinte strong{font-family:var(--f-titulo);font-size:clamp(48px,6vw,72px);line-height:1;color:var(--cielo)}
+.veinte p{max-width:46ch}
+
+/* COTIZACIÓN */
+.planes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.plan{background:var(--superficie);border-radius:var(--r-tarjeta);padding:28px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.plan.destacado{box-shadow:var(--sombra);outline:2px solid var(--cielo)}
+.plan.fuera{background:transparent;border:1.5px dashed #A9CBE6}
+.cuando{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acento)}
+.precio{font-family:var(--f-titulo);font-size:30px;font-weight:800;line-height:1.1}
+.plan ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:10px;font-size:16px}
+.plan li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start}
+.plan li svg{width:20px;height:20px;margin-top:3px;stroke:var(--acento);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.plan.fuera li svg{stroke:var(--suave)}
+.plan .nota{margin-top:auto;font-size:15px;color:var(--suave);padding-top:8px;border-top:1px solid var(--linea)}
+.condiciones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.condiciones div{background:var(--superficie);border-radius:22px;padding:22px 24px;min-width:0}
+.condiciones h3{font-size:18px;margin-bottom:10px}
+.condiciones ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px;color:var(--suave)}
+.precio small{font-family:var(--f-texto);font-size:15px;font-weight:500;color:var(--suave)}
+.plazo{font-size:15px}
+.reco{color:var(--texto);background:#DCEEFB;padding:2px 8px;border-radius:999px;letter-spacing:.04em}
+.depende{margin-top:24px;display:flex;gap:12px;align-items:flex-start;font-size:16px;max-width:780px}
+.depende svg{flex:none;width:22px;height:22px;margin-top:3px;stroke:var(--acento);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* PREGUNTAS */
+.preguntas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;counter-reset:q}
+.preguntas li{counter-increment:q;background:var(--superficie);border-radius:22px;padding:20px 22px;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;font-size:17px}
+.preguntas li::before{content:counter(q);font-family:var(--f-titulo);font-weight:800;font-size:18px;width:36px;height:36px;border-radius:50%;background:var(--fondo);display:grid;place-items:center;color:var(--acento)}
+
+/* SERVICIOS */
+.servicios{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.servicios li{counter-increment:s;background:var(--superficie);border-radius:var(--r-tarjeta);padding:28px;display:grid;gap:12px;align-content:start;min-width:0}
+.servicios li::before{content:counter(s);font-family:var(--f-titulo);font-weight:800;font-size:18px;width:40px;height:40px;border-radius:50%;background:var(--fondo);display:grid;place-items:center;color:var(--acento)}
+.servicios p{color:var(--suave);font-size:16px}
+.opc{display:inline-block;vertical-align:middle;margin-left:6px;font-family:var(--f-texto);font-size:14px;font-weight:500;color:var(--acento);background:#DCEEFB;padding:2px 10px;border-radius:999px;letter-spacing:0}
+.saber{margin-top:28px;display:grid;gap:10px;max-width:780px}
+.saber p{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.saber svg{flex:none;width:22px;height:22px;margin-top:2px;stroke:var(--acento);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:860px){.servicios{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.servicios{grid-template-columns:1fr}.servicios li{padding:22px}}
+
+/* CIERRE */
+.cierre{background:var(--texto);color:#fff;border-radius:48px 48px 0 0}
+.cierre .wrap{padding-block:clamp(64px,9vw,100px);display:grid;gap:20px;justify-items:start}
+.cierre h2{color:#fff}
+.cierre .lead{color:#C8D6E3}
+.contacto{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:inherit;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;border:0}
+.btn.wa{background:#fff;color:var(--texto)}
+.btn.wa i{width:10px;height:10px;border-radius:50%;background:var(--whatsapp);display:block}
+.btn.copiar{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.numero{font-family:var(--f-titulo);font-size:clamp(26px,3vw,34px);font-weight:700;user-select:all;letter-spacing:.01em}
+.firma{font-size:15px;color:#9FB2C4;margin-top:24px}
+
+@media (max-width:860px){
+  .numeros,.trabajos,.trabajos.dos,.planes,.condiciones,.preguntas,.pasos{grid-template-columns:1fr}
+  .dosformas{grid-template-columns:1fr}
+  .nube.n2{display:none}
+}
+@media (max-width:480px){
+  .hero{border-radius:0 0 32px 32px}
+  .panel,.plan{padding:22px}
+  .veinte{padding:24px}
+  .tabs{display:flex}
+  .tabs button{flex:1;padding:10px 12px}
+  .cierre{border-radius:32px 32px 0 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+
+<header class="hero">
+  <div class="nube n1"></div><div class="nube n2"></div><div class="nube n3"></div>
+  <div class="wrap">
+    <div class="top">
+      <img src="/portafolio/img/logo.svg" alt="Abiertly">
+      <span class="pill"><i></i>Servicios</span>
+    </div>
+    <p class="eyebrow">Tiendas en Shopify</p>
+    <h1>Lo que puedo hacer por tu tienda</h1>
+    <p class="lead">Estos son los servicios que ofrezco para tiendas en Shopify. Los revisamos juntos y escogemos los que te sirvan.</p>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Servicios</p>
+        <h2>Lo que hago para tiendas</h2>
+      </div>
+      <ol class="servicios">
+        <li>
+          <h3>Diseño de la tienda</h3>
+          <p>Diseño tu tienda con tus colores, tus fotos y tu estilo. La pienso primero para el celular.</p>
+        </li>
+        <li>
+          <h3>Tus productos, organizados</h3>
+          <p>Subo tus productos con fotos, precios y tallas o variantes, y los ordeno por categorías para que se encuentren fácil.</p>
+        </li>
+        <li>
+          <h3>Un código para cada influencer</h3>
+          <p>Cada influencer tiene su propio código de descuento. Así ves en Shopify cuántas ventas trajo cada uno, sin llevar la cuenta a mano.</p>
+        </li>
+        <li>
+          <h3>Pagos y envíos</h3>
+          <p>Dejo listos los envíos y te ayudo a conectar los pagos: tarjeta, PSE o Nequi con Wompi, y pago contraentrega.</p>
+        </li>
+        <li>
+          <h3>WhatsApp en la tienda</h3>
+          <p>Un botón para que tus clientes te escriban si tienen dudas antes de comprar.</p>
+        </li>
+        <li>
+          <h3>Acompañamiento cada mes <span class="opc">Si lo quieres</span></h3>
+          <p>Si prefieres no tocar la tienda, me encargo yo: cambios de productos, precios y fotos, códigos nuevos y un resumen de ventas por influencer. Me escribes por WhatsApp y te respondo yo.</p>
+        </li>
+      </ol>
+      <div class="saber">
+        <p><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Todo queda a tu nombre: la tienda, el dominio y tus datos.</span></p>
+        <p><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>El contenido, la pauta y el trato con tus influencers los manejas tú. Yo me encargo de que la tienda esté lista para la gente que llegue.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Trabajos</p>
+        <h2>Algunas páginas que he hecho</h2>
+        <p class="muted">Diseño y desarrollo hechos por mí, de principio a fin.</p>
+      </div>
+      <div class="trabajos">
+        <article class="trabajo grande">
+          <div class="shots">
+            <img class="d" src="/portafolio/img/florece-desktop.webp" alt="Florece 40.1 en computador: sección de reseñas en video de clientas" loading="lazy">
+            <img class="m" src="/portafolio/img/florece-mobile.webp" alt="Florece 40.1 en celular, con el botón de WhatsApp" loading="lazy">
+          </div>
+          <div class="info">
+            <span class="tipo">Tienda en línea</span>
+            <h3>Florece 40.1</h3>
+            <p>Tienda de inositol y vitaminas. Reseñas en video de clientas reales, botón de WhatsApp para resolver dudas y una versión para celular pensada para comprar rápido.</p>
+            <a href="https://inositol401florece.com" target="_blank" rel="noopener">Ver la tienda ↗</a>
+          </div>
+        </article>
+        <article class="trabajo">
+          <div class="shots">
+            <img class="d solo" src="/portafolio/img/mccormick.webp" alt="McCormick Behavioral Solutions, página de servicios" loading="lazy" style="flex:1;aspect-ratio:16/8.2">
+          </div>
+          <div class="info">
+            <span class="tipo">Consultoría · EE. UU.</span>
+            <h3>McCormick Behavioral Solutions</h3>
+            <p>Consultoría en salud conductual. Una página limpia y seria para un público profesional.</p>
+            <a href="https://www.mccormickbehavioralsolutions.com" target="_blank" rel="noopener">Ver la página ↗</a>
+          </div>
+        </article>
+      </div>
+      <div class="sub-head">
+        <h3>Con la agencia Monox.ai</h3>
+        <p class="muted">Además de Abiertly, trabajo con Monox.ai, una agencia de diseño web en EE. UU. Estas son algunas páginas que he diseñado y construido con ellos.</p>
+      </div>
+      <div class="trabajos dos">
+        <article class="trabajo">
+          <div class="shots">
+            <img class="d" src="/portafolio/img/gentle-desktop.webp" alt="Gentle Spaw en computador" loading="lazy">
+            <img class="m" src="/portafolio/img/gentle-mobile.jpg" alt="Gentle Spaw en celular, con barra de llamar y reservar" loading="lazy">
+          </div>
+          <div class="info">
+            <span class="tipo">Servicio a domicilio · EE. UU.</span>
+            <h3>Gentle Spaw</h3>
+            <p>Peluquería canina a domicilio. En el celular, los botones de llamar y reservar siempre quedan a la mano.</p>
+            <a href="https://thegentlespaw.com" target="_blank" rel="noopener">Ver la página ↗</a>
+          </div>
+        </article>
+        <article class="trabajo">
+          <div class="shots">
+            <img class="d solo" src="/portafolio/img/tse-hero.webp" alt="TSE Trailer Services: primera pantalla con formulario de solicitud" loading="lazy" style="flex:1">
+          </div>
+          <div class="info">
+            <span class="tipo">Reparación de tráileres · Ohio, EE. UU.</span>
+            <h3>TSE Trailer Services</h3>
+            <p>Formulario de solicitud desde la primera pantalla, fotos de antes y después, reseñas de Google y un mapa con la zona que cubren.</p>
+            <a href="https://www.tsetrailerservices.com" target="_blank" rel="noopener">Ver la página ↗</a>
+          </div>
+        </article>
+        <article class="trabajo">
+          <div class="shots">
+            <img class="d" src="/portafolio/img/lake-hero.jpg" alt="Lake Point Boat Repair: primera pantalla con formulario de cotización" loading="lazy">
+            <img class="m" src="/portafolio/img/lake-mobile.jpg" alt="Lake Point Boat Repair en celular, con barra fija de llamar y cotizar" loading="lazy">
+          </div>
+          <div class="info">
+            <span class="tipo">Reparación de botes · Texas, EE. UU.</span>
+            <h3>Lake Point Boat Repair</h3>
+            <p>Taller de botes con departamento de repuestos. Formulario de cotización desde la primera pantalla, chat directo al celular del dueño y barra fija de llamar y cotizar en el celular.</p>
+            <a href="https://lake-point-boat-repair.vercel.app" target="_blank" rel="noopener">Ver la página ↗</a>
+          </div>
+        </article>
+        <article class="trabajo">
+          <div class="shots">
+            <img class="d" src="/portafolio/img/letta-hero.webp" alt="Letta Clean: primera pantalla con botón de llamar y formulario de cotización" loading="lazy">
+            <img class="m" src="/portafolio/img/letta-mobile.png" alt="Letta Clean en celular: cupones de 15% para clientes que vuelven y referidos" loading="lazy">
+          </div>
+          <div class="info">
+            <span class="tipo">Limpieza de casas rodantes a domicilio · Florida, EE. UU.</span>
+            <h3>Letta Clean</h3>
+            <p>Cupones de descuento para clientes que vuelven y para referidos, un selector para elegir el tipo de vehículo y barra fija de llamar y cotizar en el celular.</p>
+            <a href="https://www.lettacleanrvdetailing.com" target="_blank" rel="noopener">Ver página ↗</a>
+          </div>
+        </article>
+        <article class="trabajo">
+          <div class="shots">
+            <img class="d" src="/portafolio/img/mvrv-hero.webp" alt="Modern &amp; Vintage RV: primera pantalla con fotos que rotan y formulario de solicitud" loading="lazy">
+            <img class="m" src="/portafolio/img/mvrv-mobile.png" alt="Modern &amp; Vintage RV en celular, con barra fija de llamar y solicitar" loading="lazy">
+          </div>
+          <div class="info">
+            <span class="tipo">Servicio de casas rodantes a domicilio · California, EE. UU.</span>
+            <h3>Modern &amp; Vintage RV</h3>
+            <p>Fotos que rotan en la primera pantalla, formulario corto para pedir el servicio, beneficios por volver y por referir a un amigo, y un mapa con las ciudades que cubren.</p>
+            <a href="https://www.modernandvintagerv.com" target="_blank" rel="noopener">Ver página ↗</a>
+          </div>
+        </article>
+      </div>
+      <div class="veinte">
+        <strong>+50</strong>
+        <p>páginas web que he diseñado y construido. Tiendas, servicios, consultorios y más.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="cierre">
+  <div class="wrap">
+    <h2>¿Te quedó alguna duda?</h2>
+    <p class="lead">Escríbeme cuando quieras y te respondo yo.</p>
+    <p class="numero" id="numero">+57 312 663 7933</p>
+    <div class="contacto">
+      <a class="btn wa" href="https://wa.me/573126637933?text=Hola%20Ang%C3%A9lica%2C%20vi%20los%20servicios%20para%20tiendas" target="_blank" rel="noopener"><i></i>Escríbeme por WhatsApp</a>
+      <button class="btn copiar" id="copiar" type="button">Copiar número</button>
+    </div>
+    <p class="firma">Angélica Corzo · Abiertly</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('copiar');
+  btn.addEventListener('click',function(){
+    var n='+57 312 663 7933';
+    function ok(){btn.textContent='Número copiado';setTimeout(function(){btn.textContent='Copiar número'},2000)}
+    function fallback(){var r=document.createRange();r.selectNodeContents(document.getElementById('numero'));var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Número seleccionado'}
+    try{navigator.clipboard.writeText(n).then(ok,fallback)}catch(e){fallback()}
+  });
+})();
+</script>
